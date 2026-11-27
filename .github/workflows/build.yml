@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: Expand-Archive -Path thai-master-source-v031.zip -DestinationPath . -Force
+      - run: Expand-Archive -Path thai-master-source-v040.zip -DestinationPath . -Force
         shell: pwsh
 
       - uses: actions/setup-node@v4
@@ -43,7 +43,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: unzip -o thai-master-source-v031.zip
+      - run: unzip -o thai-master-source-v040.zip
 
       - uses: actions/setup-node@v4
         with:
