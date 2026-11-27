@@ -10,7 +10,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - run: tar -xf thai-master-source.zip
+      - run: Expand-Archive -Path thai-master-source.zip -DestinationPath . -Force
+        shell: pwsh
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -27,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: tar -xf thai-master-source.zip
+      - run: unzip -o thai-master-source.zip
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
