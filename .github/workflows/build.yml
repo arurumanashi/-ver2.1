@@ -54,11 +54,6 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Check Android SDK
-        run: |
-          echo "$ANDROID_HOME"
-          sdkmanager --list_installed
-
       - run: npm install
 
       - run: npx cap add android
