@@ -22,7 +22,9 @@ jobs:
         with:
           node-version: '22'
 
-      - run:       - run: npm pkg set version=0.4.3-patch.2 npm install
+      - run: npm pkg set version=0.4.3-patch.2
+
+      - run: npm install
 
       - run: npm run build:win -- --publish never
         env:
