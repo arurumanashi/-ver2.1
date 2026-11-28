@@ -1,5 +1,5 @@
 
-name: Build Thai Master v0.4.6
+name: Build Thai Master v0.4.6.1
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: Expand-Archive -Path thai-master-source-v046.zip -DestinationPath . -Force
+      - run: Expand-Archive -Path thai-master-source-v0461.zip -DestinationPath . -Force
 
       - uses: actions/setup-node@v4
         with:
@@ -29,7 +29,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Thai-Master-Windows-v046
+          name: Thai-Master-Windows-v0461
           path: dist/*.exe
           if-no-files-found: error
 
@@ -38,7 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: unzip -o thai-master-source-v046.zip
+      - run: unzip -o thai-master-source-v0461.zip
 
       - uses: actions/setup-node@v4
         with:
@@ -75,6 +75,6 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Thai-Master-Android-v046
+          name: Thai-Master-Android-v0461
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
