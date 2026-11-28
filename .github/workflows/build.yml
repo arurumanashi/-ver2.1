@@ -20,6 +20,8 @@ jobs:
         with:
           node-version: '22'
 
+      - run: npm pkg set version=0.5.1
+
       - run: npm install
 
       - run: npm run build:win -- --publish never
