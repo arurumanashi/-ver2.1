@@ -21,6 +21,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Fix package version
+        run: npm pkg set version=0.4.6-1
+
       - run: npm install
 
       - run: npm run build:win -- --publish never
