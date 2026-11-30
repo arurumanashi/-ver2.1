@@ -1,4 +1,4 @@
-name: Build Thai Master v0.8.8.2
+name: Build Thai Master v0.8.9
 on:
   workflow_dispatch:
   push:
@@ -10,7 +10,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - run: Expand-Archive -Path thai-master-source-v0882.zip -DestinationPath . -Force
+      - run: Expand-Archive -Path thai-master-source-v089.zip -DestinationPath . -Force
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -20,14 +20,14 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - uses: actions/upload-artifact@v4
         with:
-          name: Thai-Master-Windows-v0882
+          name: Thai-Master-Windows-v089
           path: dist/*.exe
           if-no-files-found: error
   android:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o thai-master-source-v0882.zip
+      - run: unzip -o thai-master-source-v089.zip
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -42,7 +42,7 @@ jobs:
       - run: chmod +x android/gradlew && cd android && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Thai-Master-Android-v0882
+          name: Thai-Master-Android-v089
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
   web:
@@ -59,7 +59,7 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o thai-master-source-v0882.zip
+      - run: unzip -o thai-master-source-v089.zip
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
