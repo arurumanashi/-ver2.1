@@ -63,3 +63,34 @@ jobs:
           name: Thai-Master-Android-v087
           path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+  web:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: unzip -o thai-master-source-v087.zip
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+
+      - name: Deploy Web
+        id: deployment
+        uses: actions/deploy-pages@v4
